@@ -76,24 +76,87 @@ export default function Manufacturing() {
   return (
     <main className="bg-[#F5F7FA] text-[#172B3A]">
       {/* Hero Header */}
-      <section className="border-b border-white/10 bg-[#10243A] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#F28C28]">
-              <Factory className="h-3.5 w-3.5" />
-              Shop-Floor Operations
-            </span>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-              Manufacturing &amp; Assembly
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-300 sm:text-lg">
-              From wire cutting and crimping to connector assembly, sleeving, and
-              final testing—explore our core production capabilities and
-              component assemblies.
-            </p>
-          </div>
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0B192C] text-white">
+  {/* Subtle Background Photo & Gradient Overlays */}
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img
+    src={IMAGES.connector}
+    alt=""
+    aria-hidden="true"
+    className="absolute inset-0 -z-20 h-full w-full object-cover opacity-20"
+  />
+  <div
+    aria-hidden="true"
+    className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B192C]/95 via-[#10243A]/85 to-[#0B192C]/70"
+  />
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:44px_44px]"
+  />
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#F28C28]/15 blur-3xl"
+  />
+
+  <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+      {/* Left: Eyebrow, Heading & Description */}
+      <div className="max-w-3xl">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#F28C28]/35 bg-[#F28C28]/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#FFB266] backdrop-blur-sm">
+          <Factory className="h-3.5 w-3.5" />
+          Shop-Floor Operations
+        </span>
+
+        <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Manufacturing &amp;{' '}
+          <span className="bg-gradient-to-r from-[#F28C28] to-[#FFB347] bg-clip-text text-transparent">
+            Assembly
+          </span>
+        </h1>
+
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          From wire cutting and crimping to connector assembly, sleeving, and
+          final testing—explore our core production capabilities and component
+          assemblies.
+        </p>
+
+        {/* Capability Pills */}
+        <ul className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold text-slate-200">
+          {[
+            'Wire Cut & Strip',
+            'Precision Crimping',
+            'Connector Housing',
+            'Continuity Testing',
+          ].map((item) => (
+            <li
+              key={item}
+              className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Right: Compact Production Snapshot Card */}
+      <div className="grid w-full shrink-0 grid-cols-2 gap-3 sm:max-w-md lg:w-80">
+        <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md">
+          <p className="text-2xl font-extrabold text-white">4-Stage</p>
+          <p className="mt-0.5 text-xs font-medium text-slate-300">
+            Production Flow
+          </p>
         </div>
-      </section>
+        <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md">
+          <p className="text-2xl font-extrabold text-[#FFB266]">100%</p>
+          <p className="mt-0.5 text-xs font-medium text-slate-300">
+            QC Inspected
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* Shop-Floor Video Showcase */}
