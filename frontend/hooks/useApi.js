@@ -1,18 +1,55 @@
 'use client';
+
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 
-/** Fetches `path` (null = skip). Returns {data, meta, summary, loading, error, reload}. */
 export function useApi(path) {
-  const [state, setState] = useState({ data: null, meta: null, summary: null, loading: !!path, error: null });
-  const load = useCallback(async () => {
-    if (!path) return;
-    setState((s) => ({ ...s, loading: true, error: null }));
+  
+  const [data, setData] = useState(null);
+  const [meta, setMeta] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [loading, setLoading] = useState(Boolean(path));
+  const [error, setError] = useState(null);
+
+  // Function to fetch data from the API
+  const fetchData = useCallback(async () => {
+    // Do nothing if no path is provided
+    if (!path) {
+      return;
+    }
+
+    // Start loading and clear any previous error
+    setLoading(true);
+    setError(null);
+
     try {
-      const j = await api(path);
-      setState({ data: j.data, meta: j.meta || null, summary: j.summary || null, loading: false, error: null });
-    } catch (e) { setState((s) => ({ ...s, loading: false, error: e.message })); }
+      const response = await api(path);
+
+      // Save the returned data
+      setData(response.data);
+      setMeta(response.meta || null);
+      setSummary(response.summary || null);
+    } catch (err) {
+      // Save the error message if the request fails
+      setError(err.message);
+    } finally {
+      // Stop loading whether the request succeeded or failed
+      setLoading(false);
+    }
   }, [path]);
-  useEffect(() => { load(); }, [load]);
-  return { ...state, reload: load };
+
+  // Automatically fetch data when the component loads or when `path` changes
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  // Return all values along with a `reload` function for manual refetching
+  return {
+    data,
+    meta,
+    summary,
+    loading,
+    error,
+    reload: fetchData,
+  };
 }

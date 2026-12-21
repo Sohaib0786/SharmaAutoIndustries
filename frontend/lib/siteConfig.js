@@ -7,11 +7,11 @@ export const SITE = {
   address: 'Factory address – to be added', // TODO: replace
 };
 export const IMAGES = {
-  horns: '/images/horn-set.jpg',
-  buzzer: '/images/buzzer.jpg',
-  lamp: '/images/lamp-socket-harness.jpg',
+  horns: '/images/horn-set.png',
+  buzzer: '/images/buzzer.png',
+  lamp: '/images/lamp-socket-harness.png',
   connector: '/images/connector-harness.png',
-  cable: '/images/cable-assembly.jpg',
+  cable: '/images/cable-assembly.png',
   video: '/video/wire-manufacturing.mp4',
   poster: '/video/wire-poster.jpg',
 };
